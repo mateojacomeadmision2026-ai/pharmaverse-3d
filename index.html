@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="PHARMAVERSE 3D — simulador educativo de ciencias farmacéuticas: farmacia virtual, atlas farmacológico, farmacocinética, laboratorio molecular 3D y casos clínicos ficticios." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>PHARMAVERSE 3D — The Complete Pharmaceutical Science Simulator</title>
+    <script>
+      // Evita parpadeo de tema antes de montar React
+      try {
+        var s = JSON.parse(localStorage.getItem('pv3d-settings') || '{}');
+        var t = (s.state && s.state.theme) || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>PHARMAVERSE 3D necesita JavaScript para funcionar.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Identidad cromática */
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe7fe;
+  --color-brand-200: #bfd4fe;
+  --color-brand-300: #93b6fd;
+  --color-brand-400: #608ffa;
+  --color-brand-500: #3b6cf5;
+  --color-brand-600: #2550ea;
+  --color-brand-700: #1d3ed7;
+  --color-brand-800: #1e34ae;
+  --color-brand-900: #1e3189;
+  --color-brand-950: #121d4f;
+
+  --color-pharma-400: #a78bfa; /* violeta farmacología */
+  --color-pharma-500: #8b5cf6;
+  --color-pharma-600: #7c3aed;
+  --color-sim-400: #22d3ee; /* cian simulaciones */
+  --color-sim-500: #06b6d4;
+  --color-sim-600: #0891b2;
+
+  --color-ink-950: #070b14;
+  --color-ink-900: #0b1220;
+  --color-ink-850: #0f172a;
+  --color-ink-800: #141d31;
+  --color-ink-700: #1e2a44;
+
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -8px rgb(15 23 42 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.05), 0 18px 40px -12px rgb(15 23 42 / 0.22);
+}
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-2: #f5f7fb;
+  --border: rgb(15 23 42 / 0.08);
+  --text: #0b1220;
+  --text-2: #475569;
+}
+.dark {
+  color-scheme: dark;
+  --surface: #0f172a;
+  --surface-2: #0b1220;
+  --border: rgb(148 163 184 / 0.14);
+  --text: #e8edf7;
+  --text-2: #9aa8bf;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-ink-900 dark:text-slate-100;
+  font-feature-settings: 'ss01', 'cv11';
+  overflow-x: hidden;
+}
+
+/* Foco visible y consistente */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-900/[0.06] bg-white shadow-soft dark:border-white/[0.08] dark:bg-ink-850;
+  }
+  .card-glass {
+    @apply rounded-2xl border border-white/50 bg-white/70 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-ink-850/70;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-900/10 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 dark:border-white/10 dark:bg-ink-800 dark:text-slate-100;
+  }
+  .prose-pv p {
+    @apply mb-3 leading-relaxed text-slate-700 dark:text-slate-300;
+  }
+  .prose-pv ul {
+    @apply mb-3 list-disc space-y-1 pl-5 text-slate-700 dark:text-slate-300;
+  }
+  .kbd {
+    @apply rounded-md border border-slate-900/10 bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 dark:border-white/10 dark:bg-white/10 dark:text-slate-300;
+  }
+}
+
+/* Deslizadores accesibles */
+input[type='range'] {
+  accent-color: var(--color-brand-600);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bg-grid {
+  background-image: radial-gradient(rgb(100 116 139 / 0.18) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
